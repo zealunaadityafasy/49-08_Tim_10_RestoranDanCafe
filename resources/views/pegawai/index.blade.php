@@ -1,94 +1,161 @@
 @extends('layouts.app')
 
+@section('title', 'Staff')
+@section('heading', 'Staff')
+
 @section('content')
-<div class="bg-white rounded-xl shadow-sm p-6">
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-gray-800">Staff & Pegawai</h1>
-        <a href="{{ route('pegawai.create') }}" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition no-underline">
+
+    @if (session('status') === 'tambah')
+        <div class="success">
+            Data pegawai berhasil ditambahkan.
+        </div>
+    @elseif (session('status') === 'ubah')
+        <div class="success">
+            Data pegawai berhasil diperbarui.
+        </div>
+    @elseif (session('status') === 'hapus')
+        <div class="success">
+            Data pegawai berhasil dihapus.
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div style="color: #dc2626; margin-bottom: 20px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <div class="content-heading">
+        <div>
+            <h1>Staff & Pegawai</h1>
+            <p class="description">
+                Kelola data pegawai restoran dan cafe.
+            </p>
+        </div>
+
+        <a href="{{ route('pegawai.create') }}"
+           class="btn-tambah">
             + Tambah Pegawai
         </a>
     </div>
 
-    @if (session('status') === 'tambah')
-        <p class="text-emerald-700 font-medium mb-4">Pegawai berhasil ditambahkan.</p>
-    @elseif (session('status') === 'ubah')
-        <p class="text-emerald-700 font-medium mb-4">Data pegawai berhasil diubah.</p>
-    @elseif (session('status') === 'hapus')
-        <p class="text-emerald-700 font-medium mb-4">Pegawai berhasil dihapus.</p>
-    @endif
+    {{-- Pencarian dan Filter --}}
+    <form method="GET"
+          action="{{ route('pegawai.index') }}"
+          style="display: flex; flex-wrap: wrap; align-items: center;
+                 gap: 12px; margin-bottom: 25px;">
 
-    @if ($errors->any())
-        <ul class="text-red-500 mb-4 list-disc pl-5">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+        <div class="header-search" style="width: 290px;">
+            <input
+                type="text"
+                name="q"
+                placeholder="Cari nama pegawai..."
+                value="{{ $q }}"
+            >
 
-    <!-- Form Pencarian & Filter -->
-    <form method="GET" action="{{ route('pegawai.index') }}" class="flex items-center space-x-3 mb-6">
-        <input type="text" name="q"
-               placeholder="Cari nama pegawai"
-               value="{{ $q }}"
-               class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-72 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit">Cari</button>
+        </div>
 
-        <select name="posisi" class="border border-gray-300 rounded-lg px-4 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select
+            name="posisi"
+            style="padding: 10px 14px; border: 1px solid #dce3eb;
+                   border-radius: 6px; background: white; color: #34495e;">
+
             <option value="">Semua posisi</option>
+
             @foreach ($daftarPosisi as $posisi)
-                <option value="{{ $posisi }}"
+                <option
+                    value="{{ $posisi }}"
                     {{ $filter === $posisi ? 'selected' : '' }}>
                     {{ $posisi }}
                 </option>
             @endforeach
         </select>
 
-        <button type="submit" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition border border-gray-300">Cari</button>
+        <button
+            type="submit"
+            style="padding: 10px 16px; border: none;
+                   border-radius: 6px; background: #0786bd;
+                   color: white; cursor: pointer;">
+            Filter
+        </button>
+
+        <a href="{{ route('pegawai.index') }}"
+           style="color: #64748b; text-decoration: none;">
+            Reset
+        </a>
     </form>
 
-    <!-- Tabel Data -->
-    <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+    {{-- Tabel Staff --}}
+    <div class="table-wrapper">
+        <table>
             <thead>
-                <tr class="bg-blue-50 text-blue-900 text-sm font-semibold border-b">
-                    <th class="p-3.5">Nama</th>
-                    <th class="p-3.5">Posisi</th>
-                    <th class="p-3.5">Jabatan Kerja</th>
-                    <th class="p-3.5">Kontak</th>
-                    <th class="p-3.5">Aksi</th>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Posisi</th>
+                    <th>Jabatan Kerja</th>
+                    <th>Kontak</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+
+            <tbody>
                 @forelse ($pegawai as $data)
-                    <tr class="hover:bg-gray-50">
-                        <td class="p-3.5 font-medium">{{ $data->nama }}</td>
-                        <td class="p-3.5">{{ $data->posisi }}</td>
-                        <td class="p-3.5">{{ $data->jabatan_kerja }}</td>
-                        <td class="p-3.5">{{ $data->kontak }}</td>
-                        <td class="p-3.5">
-                            <div class="flex items-center space-x-2">
-                                <a class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-md text-xs font-medium no-underline"
-                                   href="{{ route('pegawai.edit', $data->id_pegawai) }}">
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+
+                        <td class="vendor-name">
+                            {{ $data->nama }}
+                        </td>
+
+                        <td>{{ $data->posisi }}</td>
+
+                        <td>{{ $data->jabatan_kerja }}</td>
+
+                        <td>{{ $data->kontak }}</td>
+
+                        <td>
+                            <div class="actions">
+
+                                <a
+                                    href="{{ route('pegawai.edit', $data->id_pegawai) }}"
+                                    class="btn-edit">
                                     Ubah
                                 </a>
 
-                                <form method="POST"
-                                      action="{{ route('pegawai.destroy', $data->id_pegawai) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus data ini?')"
-                                      class="inline">
+                                <form
+                                    method="POST"
+                                    action="{{ route('pegawai.destroy', $data->id_pegawai) }}"
+                                    onsubmit="return confirm('Yakin ingin menghapus data pegawai ini?')">
+
                                     @csrf
                                     @method('DELETE')
-                                    <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer" type="submit">Hapus</button>
+
+                                    <button
+                                        type="submit"
+                                        class="btn-hapus">
+                                        Hapus
+                                    </button>
                                 </form>
+
                             </div>
                         </td>
                     </tr>
+
                 @empty
                     <tr>
-                        <td colspan="5" class="p-6 text-center text-gray-500">Belum ada data pegawai.</td>
+                        <td colspan="6" class="empty">
+                            Belum ada data pegawai.
+                        </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-</div>
+
 @endsection

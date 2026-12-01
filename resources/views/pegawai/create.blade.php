@@ -1,50 +1,101 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Pegawai</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 30px; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 10px; }
-        input { display: block; width: 100%; box-sizing: border-box; padding: 10px; margin: 8px 0 18px; }
-        button, a { padding: 10px 14px; border: none; border-radius: 5px; text-decoration: none; cursor: pointer; }
-        button { background: #176b45; color: white; }
-        a { background: #ddd; color: black; }
-    </style>
-</head>
-<body>
-<div class="container">
-    <h1>Tambah Pegawai</h1>
+@section('title', 'Tambah Pegawai')
+@section('heading', 'Tambah Pegawai')
+
+@section('content')
+
+<div class="form-container">
+
+    <div class="form-header">
+        <span class="form-label">STAFF MANAGEMENT SYSTEM</span>
+
+        <h1>Tambah Pegawai</h1>
+
+        <p>
+            Masukkan informasi pegawai baru.
+        </p>
+    </div>
 
     @if ($errors->any())
-        <ul style="color:red">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+        <div style="color: #dc2626; margin-bottom: 20px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     @endif
 
-    <form method="POST" action="{{ route('pegawai.store') }}">
+    <form
+        action="{{ route('pegawai.store') }}"
+        method="POST"
+        class="supplier-form">
+
         @csrf
 
-        <label>Nama</label>
-        <input type="text" name="nama" value="{{ old('nama') }}" required>
+        <div class="form-group">
+            <label>Nama Pegawai</label>
 
-        <label>Posisi</label>
-        <input type="text" name="posisi" value="{{ old('posisi') }}" required>
+            <input
+                type="text"
+                name="nama"
+                placeholder="Masukkan nama pegawai"
+                value="{{ old('nama') }}"
+                required>
+        </div>
 
-        <label>Jabatan Kerja</label>
-        <input type="text" name="jabatan_kerja" value="{{ old('jabatan_kerja') }}" required>
+        <div class="form-group">
+            <label>Posisi</label>
 
-        <label>Kontak</label>
-        <input type="text" name="kontak" value="{{ old('kontak') }}" required>
+            <input
+                type="text"
+                name="posisi"
+                placeholder="Contoh: Kitchen, Service"
+                value="{{ old('posisi') }}"
+                required>
+        </div>
 
-        <button type="submit">Simpan</button>
-        <a href="{{ route('pegawai.index') }}">Kembali</a>
+        <div class="form-group">
+            <label>Jabatan Kerja</label>
+
+            <input
+                type="text"
+                name="jabatan_kerja"
+                placeholder="Masukkan jabatan kerja"
+                value="{{ old('jabatan_kerja') }}"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Kontak</label>
+
+            <input
+                type="text"
+                name="kontak"
+                placeholder="Masukkan nomor kontak"
+                value="{{ old('kontak') }}"
+                required>
+        </div>
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn-simpan">
+                Simpan Pegawai
+            </button>
+
+            <a
+                href="{{ route('pegawai.index') }}"
+                class="btn-kembali">
+                Kembali
+            </a>
+
+        </div>
+
     </form>
-</div>
-</body>
-</html>
 
+</div>
+
+@endsection
