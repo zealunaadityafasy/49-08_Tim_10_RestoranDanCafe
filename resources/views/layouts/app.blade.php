@@ -25,8 +25,14 @@
                     Supplier
                 </a>
 
-                <a href="#">Menu</a>
-                <a href="#">Meja & Area</a>
+                <a href="{{ route('menu.index') }}"
+                   class="{{ request()->is('menu*') ? 'active' : '' }}">
+                    Menu
+                </a>
+
+                <a href="#">
+                    Meja & Area
+                </a>
 
                 <a href="{{ route('pegawai.index') }}"
                    class="{{ request()->is('pegawai*') ? 'active' : '' }}">

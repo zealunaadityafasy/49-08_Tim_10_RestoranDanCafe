@@ -6,8 +6,12 @@ use Illuminate\Http\Request;
 use App\Models\Supplier;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\MenuController;
 
+// ==========================================
 // LOGIN DAN REGISTER
+// ==========================================
+
 Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])
@@ -22,15 +26,21 @@ Route::middleware('guest')->group(function () {
 
 });
 
+// ==========================================
 // LOGOUT
+// ==========================================
+
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// ==========================================
 // HALAMAN YANG WAJIB LOGIN
+// ==========================================
+
 Route::middleware('auth')->group(function () {
 
-    // HALAMAN DASHBOARD
+    // DASHBOARD
     Route::get('/', function () {
         return view('dashboard');
     });
@@ -39,7 +49,11 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     });
 
-    // HALAMAN SUPPLIER
+    // ======================================
+    // SUPPLIER
+    // ======================================
+
+    // TAMPIL DATA SUPPLIER
     Route::get('/supplier', function (Request $request) {
 
         $keyword = $request->query('keyword', '');
@@ -114,8 +128,39 @@ Route::middleware('auth')->group(function () {
             ->with('pesan', 'Data supplier berhasil dihapus!');
     });
 
-    // FITUR PEGAWAI
+    // ======================================
+    // PEGAWAI
+    // ======================================
+
     Route::resource('pegawai', PegawaiController::class)
         ->except(['show']);
+
+    // ======================================
+    // MENU
+    // ======================================
+
+    // TAMPIL DAFTAR MENU
+    Route::get('/menu', [MenuController::class, 'index'])
+        ->name('menu.index');
+
+    // FORM TAMBAH MENU
+    Route::get('/menu/tambah', [MenuController::class, 'create'])
+        ->name('menu.create');
+
+    // SIMPAN MENU
+    Route::post('/menu', [MenuController::class, 'store'])
+        ->name('menu.store');
+
+    // FORM EDIT MENU
+    Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])
+        ->name('menu.edit');
+
+    // UPDATE MENU
+    Route::put('/menu/{id}', [MenuController::class, 'update'])
+        ->name('menu.update');
+
+    // HAPUS MENU
+    Route::delete('/menu/{id}', [MenuController::class, 'destroy'])
+        ->name('menu.destroy');
 
 });
