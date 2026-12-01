@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Models\Supplier;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PegawaiController;
 
 // LOGIN DAN REGISTER
 Route::middleware('guest')->group(function () {
@@ -112,5 +113,9 @@ Route::middleware('auth')->group(function () {
         return redirect('/supplier')
             ->with('pesan', 'Data supplier berhasil dihapus!');
     });
+
+    // FITUR PEGAWAI
+    Route::resource('pegawai', PegawaiController::class)
+        ->except(['show']);
 
 });

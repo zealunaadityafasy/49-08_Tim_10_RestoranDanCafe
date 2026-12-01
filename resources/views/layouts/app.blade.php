@@ -27,7 +27,11 @@
 
                 <a href="#">Menu</a>
                 <a href="#">Meja & Area</a>
-                <a href="#">Staff</a>
+
+                <a href="{{ route('pegawai.index') }}"
+                   class="{{ request()->is('pegawai*') ? 'active' : '' }}">
+                    Staff & Pegawai
+                </a>
             </nav>
         </aside>
 

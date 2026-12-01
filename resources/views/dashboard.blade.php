@@ -39,9 +39,11 @@
     </div>
 
     <div style="background: white; padding: 25px; border-radius: 10px;">
-        <h3 style="color: #142b4a;">Staff</h3>
-        <p style="color: #64748b; margin: 12px 0;">Kelola data pegawai.</p>
-        <span style="color: #94a3b8;">Segera tersedia</span>
+        <h3 style="color: #142b4a;">Staff & Pegawai</h3>
+        <p style="color: #64748b; margin: 12px 0;">Kelola data pegawai restoran.</p>
+        <a href="{{ route('pegawai.index') }}" style="color: #168bc1; text-decoration: none; font-weight: bold;">
+            Buka Modul →
+        </a>
     </div>
 
 </div>
