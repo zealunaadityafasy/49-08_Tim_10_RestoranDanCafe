@@ -30,7 +30,8 @@
                     Menu
                 </a>
 
-                <a href="#">
+                <a href="{{ route('meja.index') }}"
+                   class="{{ request()->is('meja*') || request()->is('booking*') ? 'active' : '' }}">
                     Meja & Area
                 </a>
 

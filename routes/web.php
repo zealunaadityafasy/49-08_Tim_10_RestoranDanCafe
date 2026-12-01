@@ -7,6 +7,7 @@ use App\Models\Supplier;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\RestoranController;
 
 // ==========================================
 // LOGIN DAN REGISTER
@@ -40,7 +41,10 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
 
+    // ======================================
     // DASHBOARD
+    // ======================================
+
     Route::get('/', function () {
         return view('dashboard');
     });
@@ -162,5 +166,52 @@ Route::middleware('auth')->group(function () {
     // HAPUS MENU
     Route::delete('/menu/{id}', [MenuController::class, 'destroy'])
         ->name('menu.destroy');
+
+    // ======================================
+    // MEJA & AREA
+    // ======================================
+
+    // TAMPIL DAFTAR MEJA
+    Route::get('/meja', [RestoranController::class, 'index'])
+        ->name('meja.index');
+
+    // FORM TAMBAH MEJA
+    Route::get('/meja/tambah', [RestoranController::class, 'tambah'])
+        ->name('meja.tambah');
+
+    // SIMPAN MEJA
+    Route::post('/meja', [RestoranController::class, 'simpan'])
+        ->name('meja.simpan');
+
+    // FORM EDIT MEJA
+    Route::get('/meja/{id}/edit', [RestoranController::class, 'edit'])
+        ->whereNumber('id')
+        ->name('meja.edit');
+
+    // UPDATE MEJA
+    Route::post('/meja/{id}', [RestoranController::class, 'update'])
+        ->whereNumber('id')
+        ->name('meja.update');
+
+    // HAPUS MEJA
+    Route::delete('/meja/{id}', [RestoranController::class, 'hapus'])
+        ->whereNumber('id')
+        ->name('meja.hapus');
+
+    // ======================================
+    // BOOKING
+    // ======================================
+
+    // TAMPIL BOOKING
+    Route::get('/booking', [RestoranController::class, 'booking'])
+        ->name('booking.index');
+
+    // SIMPAN BOOKING
+    Route::post('/booking', [RestoranController::class, 'simpanBooking'])
+        ->name('booking.store');
+
+    // BATALKAN BOOKING
+    Route::post('/booking/batal', [RestoranController::class, 'batalBooking'])
+        ->name('booking.batal');
 
 });

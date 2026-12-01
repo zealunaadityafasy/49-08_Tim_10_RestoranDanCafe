@@ -287,3 +287,178 @@ footer {
         font-size: 22px;
     }
 }
+
+/* ==========================================
+   MODUL MEJA & BOOKING
+========================================== */
+
+/* RINGKASAN MEJA */
+.ringkasan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.ringkasan > div {
+    background: white;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.ringkasan b {
+    display: block;
+    color: #142b4a;
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.ringkasan span {
+    color: #929eac;
+    font-size: 13px;
+}
+
+/* AREA MEJA */
+.area-section {
+    margin: 25px 0;
+}
+
+.area-section h3 {
+    color: #142b4a;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.meja-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.meja-card {
+    background: white;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    transition: 0.2s;
+}
+
+.meja-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.meja-card h4 {
+    color: #142b4a;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.meja-card p {
+    color: #82909f;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* FORM */
+.kartu-form {
+    background: white;
+    border: 1px solid #edf0f4;
+    border-radius: 13px;
+    padding: 28px;
+    max-width: 750px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.grid-form label {
+    display: block;
+    color: #344b5c;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.grid-form input,
+.grid-form select,
+.grid-form textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    background: white;
+}
+
+.grid-form input:focus,
+.grid-form select:focus,
+.grid-form textarea:focus {
+    border-color: #0786bd;
+    box-shadow: 0 0 0 3px rgba(7,134,189,0.1);
+}
+
+/* TOMBOL */
+.btn-simpan {
+    display: inline-block;
+    background: #0786bd;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-simpan:hover {
+    background: #056d9b;
+}
+
+.btn-kembali {
+    display: inline-block;
+    color: #566575;
+    background: #edf0f4;
+    border-radius: 25px;
+    padding: 11px 22px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* BOOKING */
+.tabel-bungkus {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.tabel-bungkus table {
+    min-width: 900px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .ringkasan {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-form {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu-form {
+        padding: 18px;
+    }
+}

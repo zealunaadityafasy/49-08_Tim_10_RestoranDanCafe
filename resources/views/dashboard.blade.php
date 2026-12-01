@@ -40,7 +40,9 @@
     <div style="background: white; padding: 25px; border-radius: 10px;">
         <h3 style="color: #142b4a;">Meja & Area</h3>
         <p style="color: #64748b; margin: 12px 0;">Kelola meja dan area restoran.</p>
-        <span style="color: #94a3b8;">Segera tersedia</span>
+        <a href="{{ route('meja.index') }}" style="color: #168bc1; text-decoration: none; font-weight: bold;">
+            Buka Modul →
+        </a>
     </div>
 
     {{-- PEGAWAI --}}
