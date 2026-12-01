@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -25,7 +24,11 @@
                     Supplier
                 </a>
 
-                <a href="#">Menu</a>
+                <a href="{{ route('menu.index') }}"
+                   class="{{ request()->is('menu*') ? 'active' : '' }}">
+                    Menu
+                </a>
+
                 <a href="#">Meja & Area</a>
                 <a href="#">Staff</a>
             </nav>

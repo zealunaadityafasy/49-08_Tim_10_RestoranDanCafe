@@ -573,3 +573,33 @@ body {
     font-weight: bold;
     border-left: 4px solid #38bdf8;
 }
+
+/* ===== MENU RESTORAN ===== */
+
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    background: white;
+    color: #34495e;
+}
+
+.form-group select:focus {
+    border-color: #168bc1;
+    box-shadow: 0 0 0 3px rgba(22,139,193,0.1);
+}
+
+/* MENU CARD */
+
+.menu-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(20,43,74,0.10);
+}
